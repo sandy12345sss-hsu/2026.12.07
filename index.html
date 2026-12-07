@@ -1,1 +1,689 @@
-哈囉大家好
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四季個人色彩分析 | 探索專屬你的命定色系</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC 與 Cormorant Garamond 營造時尚雜誌質感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 載入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE8DA',
+                            800: '#3D3832',
+                            900: '#26231F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-cream-900 font-sans antialiased selection:bg-amber-200 selection:text-cream-900">
+
+    <!-- 導覽列 -->
+    <nav class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-amber-400 via-rose-400 to-indigo-500 group-hover:scale-125 transition-transform"></span>
+                <span class="font-serif text-xl font-semibold tracking-wider text-cream-900">PERSONAL COLOR</span>
+            </a>
+            <div class="flex items-center gap-4 sm:gap-8 text-sm font-medium text-cream-800">
+                <a href="#theory" class="hover:text-amber-700 transition-colors">色彩原理</a>
+                <a href="#seasons" class="hover:text-amber-700 transition-colors">四季圖鑑</a>
+                <a href="#quiz" class="px-4 py-2 rounded-full bg-cream-900 text-cream-50 hover:bg-cream-800 transition-all shadow-sm">
+                    自我檢測
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. 頂部標題區 (Hero Section) -->
+    <header class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+        <!-- 裝飾性柔光背景 -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-gradient-to-r from-amber-100/60 via-rose-100/50 to-sky-100/60 blur-3xl -z-10 rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-medium tracking-widest uppercase rounded-full bg-cream-200/80 text-cream-800">
+                Four-Season Color System
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-cream-900 leading-tight mb-6">
+                探索專屬你的<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-rose-500 to-indigo-600">四季個人色彩</span>
+            </h1>
+            <p class="text-base sm:text-lg text-cream-800/85 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+                個人色彩分析（Personal Color Analysis）源自色彩學理論，透過評估天生的膚色、瞳孔與髮色，找出最能襯托氣色、讓肌膚透亮無瑕的「命定色系」，告別顯黑與暗沉。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#quiz" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-cream-900 text-cream-50 font-medium hover:bg-cream-800 transition-all shadow-md flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    立即進行 30 秒自我檢測
+                </a>
+                <a href="#seasons" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-cream-900 border border-cream-200 font-medium hover:bg-cream-100 transition-all flex items-center justify-center gap-2">
+                    瀏覽四季色票指南
+                </a>
+            </div>
+        </div>
+
+        <!-- 色彩三大核心維度卡片 -->
+        <div id="theory" class="max-w-5xl mx-auto mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-cream-200 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                    <i data-lucide="sun-snow" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">1. 色調冷暖 (Undertone)</h3>
+                <p class="text-sm text-cream-800/80 leading-relaxed">
+                    決定四季的基礎。<strong class="text-amber-700">暖色調（Warm）</strong>皮膚底層帶有象牙白、蜜桃或金黃感；<strong class="text-sky-700">冷色調（Cool）</strong>則帶有粉嫩、青藍或玫瑰底色。
+                </p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-cream-200 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
+                    <i data-lucide="sun" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">2. 明度高低 (Value)</h3>
+                <p class="text-sm text-cream-800/80 leading-relaxed">
+                    色彩的明暗程度。<strong class="text-cream-900">高明度（Light）</strong>色彩輕盈明亮（春、夏）；<strong class="text-cream-900">低明度（Deep）</strong>色彩深邃沉穩（秋、冬），對應五官對比度。
+                </p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-cream-200 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">3. 彩度清濁 (Chroma)</h3>
+                <p class="text-sm text-cream-800/80 leading-relaxed">
+                    色彩的鮮豔純淨度。<strong class="text-cream-900">高彩度（Clear/Bright）</strong>色彩清澈飽和（春、冬）；<strong class="text-cream-900">低彩度（Muted/Soft）</strong>融入灰色調，柔和高級（夏、秋）。
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 互動式四季切換與總覽區 -->
+    <section id="seasons" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-serif italic text-lg text-cream-800/70">The Four Palettes</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1 mb-4">四季個人色彩圖鑑</h2>
+                <p class="text-sm sm:text-base text-cream-800/80 max-w-xl mx-auto">
+                    點擊下方四季頁籤切換探索，點擊任意推薦色票即可一鍵複製 HEX 色碼，作為日常穿搭與購物的參考。
+                </p>
+            </div>
+
+            <!-- 四季頁籤按鈕 (Tabs) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10" role="tablist">
+                <button onclick="selectSeason('spring')" id="tab-spring" class="season-tab group p-4 rounded-2xl border-2 text-left transition-all duration-200 bg-white border-amber-400 shadow-md">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-serif text-lg font-semibold text-amber-600">SPRING</span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    </div>
+                    <div class="text-lg font-bold text-cream-900">春季型</div>
+                    <div class="text-xs text-cream-800/70 mt-0.5">暖色調 · 明亮清澈</div>
+                </button>
+
+                <button onclick="selectSeason('summer')" id="tab-summer" class="season-tab group p-4 rounded-2xl border-2 text-left transition-all duration-200 bg-white/60 border-transparent hover:bg-white">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-serif text-lg font-semibold text-sky-600">SUMMER</span>
+                        <span class="w-3 h-3 rounded-full bg-sky-300"></span>
+                    </div>
+                    <div class="text-lg font-bold text-cream-900">夏季型</div>
+                    <div class="text-xs text-cream-800/70 mt-0.5">冷色調 · 柔和粉嫩</div>
+                </button>
+
+                <button onclick="selectSeason('autumn')" id="tab-autumn" class="season-tab group p-4 rounded-2xl border-2 text-left transition-all duration-200 bg-white/60 border-transparent hover:bg-white">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-serif text-lg font-semibold text-orange-700">AUTUMN</span>
+                        <span class="w-3 h-3 rounded-full bg-orange-600"></span>
+                    </div>
+                    <div class="text-lg font-bold text-cream-900">秋季型</div>
+                    <div class="text-xs text-cream-800/70 mt-0.5">暖色調 · 深邃濃郁</div>
+                </button>
+
+                <button onclick="selectSeason('winter')" id="tab-winter" class="season-tab group p-4 rounded-2xl border-2 text-left transition-all duration-200 bg-white/60 border-transparent hover:bg-white">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-serif text-lg font-semibold text-indigo-700">WINTER</span>
+                        <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+                    </div>
+                    <div class="text-lg font-bold text-cream-900">冬季型</div>
+                    <div class="text-xs text-cream-800/70 mt-0.5">冷色調 · 鮮明冷豔</div>
+                </button>
+            </div>
+
+            <!-- 季節詳細內容展示卡片 -->
+            <div id="season-detail-card" class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-cream-200 transition-all duration-300">
+                <!-- 內容將由 JavaScript 動態渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 簡易互動自我檢測小測驗 (Quick Self-Check) -->
+    <section id="quiz" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/80 text-amber-800 text-xs font-medium mb-3">
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i> Quick Self-Check
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mb-3">四季膚色快速自我檢測</h2>
+                <p class="text-sm sm:text-base text-cream-800/80">
+                    在自然光下觀察自己的素顏狀態，回答以下 4 個問題，找出最適合你的季節屬性。
+                </p>
+            </div>
+
+            <!-- 測驗表單卡片 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-cream-200 shadow-sm space-y-8">
+                <!-- 問題 1 -->
+                <div class="quiz-question" data-q="1">
+                    <h3 class="font-bold text-base sm:text-lg mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cream-900 text-cream-50 text-xs flex items-center justify-center">1</span>
+                        自然光下觀察手腕內側的血管顏色？
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q1" value="warm" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/50 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-emerald-500/80 shrink-0"></span>
+                                <div>
+                                    <div class="font-medium text-sm">偏綠色或橄欖綠</div>
+                                    <div class="text-xs text-cream-800/60">代表肌膚底層帶黃調（暖調）</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q1" value="cool" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/50 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-indigo-500/80 shrink-0"></span>
+                                <div>
+                                    <div class="font-medium text-sm">偏藍色或藍紫色</div>
+                                    <div class="text-xs text-cream-800/60">代表肌膚底層帶粉藍調（冷調）</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 問題 2 -->
+                <div class="quiz-question" data-q="2">
+                    <h3 class="font-bold text-base sm:text-lg mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cream-900 text-cream-50 text-xs flex items-center justify-center">2</span>
+                        戴哪一種金屬飾品時，臉部氣色看起來更亮、更和諧？
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q2" value="warm" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/50 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 to-yellow-600 shrink-0"></span>
+                                <div>
+                                    <div class="font-medium text-sm">金色、香檳金、玫瑰金</div>
+                                    <div class="text-xs text-cream-800/60">能融入膚色，增添溫暖光澤</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q2" value="cool" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/50 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-gradient-to-br from-slate-200 to-slate-400 shrink-0"></span>
+                                <div>
+                                    <div class="font-medium text-sm">銀色、白金、珍珠光澤</div>
+                                    <div class="text-xs text-cream-800/60">能提亮膚色，顯得清透乾淨</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 問題 3 -->
+                <div class="quiz-question" data-q="3">
+                    <h3 class="font-bold text-base sm:text-lg mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cream-900 text-cream-50 text-xs flex items-center justify-center">3</span>
+                        穿哪一種白色系上衣時，臉色最自然不會顯黃或蒼白？
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q3" value="warm" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/50 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-[#F5EEDB] border border-stone-300 shrink-0"></span>
+                                <div>
+                                    <div class="font-medium text-sm">米白色、象牙白、燕麥色</div>
+                                    <div class="text-xs text-cream-800/60">穿純白反而容易顯得臉黑</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q3" value="cool" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/50 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-white border border-stone-300 shrink-0"></span>
+                                <div>
+                                    <div class="font-medium text-sm">純白色、雪白色、冷灰白</div>
+                                    <div class="text-xs text-cream-800/60">穿米黃白容易顯得氣色蠟黃</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 問題 4 -->
+                <div class="quiz-question" data-q="4">
+                    <h3 class="font-bold text-base sm:text-lg mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cream-900 text-cream-50 text-xs flex items-center justify-center">4</span>
+                        你天生的瞳孔顏色、原生髮色與膚色的「對比度」如何？
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q4" value="soft" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-rose-400 peer-checked:bg-rose-50/40 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <i data-lucide="feather" class="w-5 h-5 text-rose-500 shrink-0"></i>
+                                <div>
+                                    <div class="font-medium text-sm">柔和輕盈（低對比 / 明亮感）</div>
+                                    <div class="text-xs text-cream-800/60">瞳孔偏淺棕/琥珀，髮色偏細軟淺黑或茶棕</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="q4" value="deep" class="peer sr-only" onchange="evaluateQuiz()">
+                            <div class="p-4 rounded-2xl border border-cream-200 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/40 hover:bg-cream-50 transition-all flex items-center gap-3">
+                                <i data-lucide="contrast" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                                <div>
+                                    <div class="font-medium text-sm">深邃鮮明（高對比 / 濃郁感）</div>
+                                    <div class="text-xs text-cream-800/60">瞳孔深黑或深棕，原生髮色濃黑，五官立體感強</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 測驗結果動態顯示區 -->
+                <div id="quiz-result-box" class="hidden pt-6 border-t border-cream-200 animate-fade-in">
+                    <!-- 由 JS 填入診斷結果 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-cream-900 text-cream-200/80 py-10 px-4 text-center text-sm">
+        <div class="max-w-4xl mx-auto">
+            <p class="font-serif text-lg text-cream-50 tracking-wider mb-2">PERSONAL COLOR GUIDE</p>
+            <p class="text-xs text-cream-200/60">
+                色彩沒有絕對的限制，了解個人色彩是為了讓你在重要場合擁有更自信的選擇。
+            </p>
+        </div>
+    </footer>
+
+    <!-- 複製色碼提示 Toast -->
+    <div id="copy-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-cream-900 text-cream-50 px-5 py-3 rounded-full shadow-lg text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span id="toast-color-dot" class="w-4 h-4 rounded-full border border-white/30"></span>
+        <span id="toast-message">已複製色碼 #FFFFFF</span>
+    </div>
+
+    <script>
+        // 四季完整資料庫
+        const seasonsData = {
+            spring: {
+                id: 'spring',
+                en: 'SPRING TYPE',
+                name: '春季型人',
+                tagline: '如春日暖陽般明媚、充滿朝氣與透明感的「暖亮型」',
+                accentBorder: 'border-amber-400',
+                badgeBg: 'bg-amber-100 text-amber-800',
+                characteristics: {
+                    tone: '暖色調（Warm）· 高明度 · 高彩度',
+                    skin: '象牙白、暖米白或帶有蜜桃光澤，膚質偏薄且透明感強，容易泛出健康紅暈。',
+                    eyesHair: '瞳孔呈明亮的淺茶色、琥珀色，眼白與瞳孔邊界清晰；原生髮色偏柔和的淺黑或栗棕色。',
+                    impression: '給人活潑、甜美、年輕減齡、充滿活力與親和力的第一印象。'
+                },
+                palette: [
+                    { name: '蜜桃珊瑚', hex: '#FF8C69' },
+                    { name: '奶油杏黃', hex: '#FFD166' },
+                    { name: '嫩芽新綠', hex: '#8AC926' },
+                    { name: '晴空水藍', hex: '#4CC9F0' },
+                    { name: '象牙米白', hex: '#FAF0CA' },
+                    { name: '焦糖暖棕', hex: '#D4A373' }
+                ],
+                avoid: [
+                    { name: '純黑深沉', hex: '#141414' },
+                    { name: '冷調灰紫', hex: '#7B6D8D' },
+                    { name: '暗濁墨綠', hex: '#2D3A3A' }
+                ],
+                styling: {
+                    fashion: '適合輕盈、有光澤感的材質（如雪紡、絲綢、細針織）。穿搭可大膽運用明亮的暖色系，避免全身純黑壓抑靈氣。',
+                    makeup: '底妝選用象牙自然色；唇彩與腮紅首選珊瑚橘、蜜桃粉、杏桃色，水光質地比全霧面更能凸顯透明感。',
+                    jewelry: '亮面黃金、香檳金、珍珠與琥珀飾品最能襯托膚色的溫暖光澤。'
+                }
+            },
+            summer: {
+                id: 'summer',
+                en: 'SUMMER TYPE',
+                name: '夏季型人',
+                tagline: '如初夏微風與莫蘭迪花海般溫柔、知性優雅的「冷柔型」',
+                accentBorder: 'border-sky-400',
+                badgeBg: 'bg-sky-100 text-sky-800',
+                characteristics: {
+                    tone: '冷色調（Cool）· 高明度 · 低彩度',
+                    skin: '粉白肌、帶藍調的冷白皮或柔和的玫瑰米色，肌膚呈現霧面絲絨般的細膩質感。',
+                    eyesHair: '瞳孔多為柔和的深灰棕、可可色，眼神溫柔不銳利；原生髮色為帶灰調的霧感黑或冷茶色。',
+                    impression: '散發知性、清新脫俗、溫婉大方與高級書卷氣息。'
+                },
+                palette: [
+                    { name: '乾燥玫瑰', hex: '#E5989B' },
+                    { name: '薰衣草紫', hex: '#B8B8FF' },
+                    { name: '霧霾粉藍', hex: '#90E0EF' },
+                    { name: '薄荷鼠尾草', hex: '#A8DADC' },
+                    { name: '柔霧冷灰', hex: '#D8E2DC' },
+                    { name: '覆盆子粉', hex: '#FF758F' }
+                ],
+                avoid: [
+                    { name: '濃烈亮橘', hex: '#FF5400' },
+                    { name: '土黃芥末', hex: '#CA6702' },
+                    { name: '厚重深棕', hex: '#4A2C2A' }
+                ],
+                styling: {
+                    fashion: '最適合莫蘭迪色系、低飽和度的粉彩色與同色系漸層穿搭。材質推薦亞麻、莫代爾、柔霧雪紡與羊絨。',
+                    makeup: '底妝選用粉調象牙白；腮紅與唇膏推薦豆沙粉、玫瑰木色、煙燻粉紫，打造清冷高級的氛圍感。',
+                    jewelry: '啞光銀飾、白金、淡水珍珠與月光石，能完美呼應冷調肌膚的清透感。'
+                }
+            },
+            autumn: {
+                id: 'autumn',
+                en: 'AUTUMN TYPE',
+                name: '秋季型人',
+                tagline: '如秋日楓林與大地豐收般沉穩、高級復古的「暖深型」',
+                accentBorder: 'border-orange-500',
+                badgeBg: 'bg-orange-100 text-orange-800',
+                characteristics: {
+                    tone: '暖色調（Warm）· 低明度 · 低彩度',
+                    skin: '均勻的暖象牙色、健康小麥色或帶金色調的瓷肌，肌膚質感偏霧面高級，不易泛紅。',
+                    eyesHair: '瞳孔呈深邃的濃茶色、深琥珀或黑褐色；原生髮色濃密有質感，為深棕黑或栗褐色。',
+                    impression: '具備成熟韻味、華麗大氣、鬆弛感與濃郁的復古摩登氣質。'
+                },
+                palette: [
+                    { name: '赤陶楓紅', hex: '#BC4749' },
+                    { name: '暖陽南瓜', hex: '#E07A5F' },
+                    { name: '復古芥末', hex: '#DDA15E' },
+                    { name: '橄欖森綠', hex: '#606C38' },
+                    { name: '燕麥拿鐵', hex: '#E6CCB2' },
+                    { name: '濃郁摩卡', hex: '#6F4E37' }
+                ],
+                avoid: [
+                    { name: '螢光粉紅', hex: '#FF007F' },
+                    { name: '冰冷寶藍', hex: '#00509D' },
+                    { name: '慘白冷灰', hex: '#CED4DA' }
+                ],
+                styling: {
+                    fashion: '大地色系（美拉德穿搭）的絕對王者！適合麂皮、燈芯絨、粗針織、風衣呢料等帶有肌理感的材質。',
+                    makeup: '唇妝最適合肉桂奶茶、爛番茄色、磚紅與吃土色；眼妝可運用暖棕、古銅金與紅棕色系打造深邃感。',
+                    jewelry: '復古做舊金、黃銅、琥珀、玳瑁與木質元素飾品，能展現無可取代的質感。'
+                }
+            },
+            winter: {
+                id: 'winter',
+                en: 'WINTER TYPE',
+                name: '冬季型人',
+                tagline: '如冬日初雪與璀璨夜空般俐落、高對比冷豔的「冷豔型」',
+                accentBorder: 'border-indigo-500',
+                badgeBg: 'bg-indigo-100 text-indigo-800',
+                characteristics: {
+                    tone: '冷色調（Cool）· 低明度/極高明度 · 高彩度',
+                    skin: '冷白皮（帶青白透明感）或深邃冷調膚色，黑白分明，五官輪廓清晰銳利。',
+                    eyesHair: '瞳孔漆黑深邃，眼白與黑眼珠對比強烈；原生髮色為烏黑亮澤的純黑色。',
+                    impression: '自帶強大氣場、現代摩登、冷豔高貴且極具辨識度。'
+                },
+                palette: [
+                    { name: '正宮冷紅', hex: '#D90429' },
+                    { name: '皇家寶藍', hex: '#1D3557' },
+                    { name: '祖母綠寶', hex: '#006D77' },
+                    { name: '洋紅莓果', hex: '#B5179E' },
+                    { name: '極致純白', hex: '#FFFFFF' },
+                    { name: '曜石純黑', hex: '#111827' }
+                ],
+                avoid: [
+                    { name: '暖調駝棕', hex: '#B08968' },
+                    { name: '濁感土橘', hex: '#CC5803' },
+                    { name: '暗黃卡其', hex: '#A98467' }
+                ],
+                styling: {
+                    fashion: '最適合純黑、純白與高飽和度寶石色系的強烈撞色穿搭。材質推薦俐落的西裝面料、皮革、緞面與精紡羊毛。',
+                    makeup: '清透冷白底妝搭配高顯色度唇膏（如正紅色、梅子色、酒紅色），極簡眼妝更能突出五官優勢。',
+                    jewelry: '亮面鉑金、純銀、鑽石、藍寶石與冷光珍珠，越閃耀越能襯托冷豔氣場。'
+                }
+            }
+        };
+
+        // 切換並渲染季節詳細卡片
+        function selectSeason(seasonKey) {
+            const data = seasonsData[seasonKey];
+            if (!data) return;
+
+            // 更新 Tab 樣式
+            document.querySelectorAll('.season-tab').forEach(tab => {
+                tab.classList.remove('bg-white', 'border-amber-400', 'border-sky-400', 'border-orange-500', 'border-indigo-500', 'shadow-md');
+                tab.classList.add('bg-white/60', 'border-transparent');
+            });
+
+            const activeTab = document.getElementById(`tab-${seasonKey}`);
+            activeTab.classList.remove('bg-white/60', 'border-transparent');
+            activeTab.classList.add('bg-white', data.accentBorder, 'shadow-md');
+
+            // 產生推薦色票 HTML
+            const paletteHTML = data.palette.map(color => `
+                <button onclick="copyHex('${color.hex}', '${color.name}')" 
+                        class="group flex flex-col items-center p-2.5 rounded-2xl bg-cream-50 hover:bg-cream-100 border border-cream-200/80 transition-all active:scale-95 text-center"
+                        title="點擊複製 ${color.hex}">
+                    <div class="w-full h-14 sm:h-16 rounded-xl shadow-inner mb-2.5 border border-black/10 group-hover:scale-[1.03] transition-transform flex items-center justify-center"
+                         style="background-color: ${color.hex};">
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">
+                            複製
+                        </span>
+                    </div>
+                    <span class="text-xs font-bold text-cream-900">${color.name}</span>
+                    <span class="text-[11px] font-mono text-cream-800/60 mt-0.5">${color.hex}</span>
+                </button>
+            `).join('');
+
+            // 產生雷區色票 HTML
+            const avoidHTML = data.avoid.map(color => `
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-cream-50 border border-cream-200/70">
+                    <span class="w-5 h-5 rounded-full border border-black/10 shrink-0 relative overflow-hidden" style="background-color: ${color.hex};">
+                        <span class="absolute inset-0 flex items-center justify-center text-white/90 text-[10px] font-bold">✕</span>
+                    </span>
+                    <div class="text-xs">
+                        <span class="font-medium text-cream-900">${color.name}</span>
+                        <span class="text-cream-800/50 font-mono ml-1">${color.hex}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // 渲染卡片內容
+            const cardContainer = document.getElementById('season-detail-card');
+            cardContainer.innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-cream-200">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="font-serif text-xl font-semibold tracking-wider text-cream-800/70">${data.en}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${data.badgeBg}">
+                                ${data.characteristics.tone}
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-cream-900">${data.name}</h3>
+                        <p class="text-sm sm:text-base text-cream-800/80 mt-1">${data.tagline}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+                    <!-- 左側：外貌特徵與建議 (7欄) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-cream-800/60 mb-3 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4"></i> 外貌特徵參考
+                            </h4>
+                            <div class="bg-cream-50 rounded-2xl p-5 space-y-3 border border-cream-200/70 text-sm">
+                                <p><strong class="text-cream-900">膚色表現：</strong><span class="text-cream-800/85">${data.characteristics.skin}</span></p>
+                                <p><strong class="text-cream-900">瞳孔與髮色：</strong><span class="text-cream-800/85">${data.characteristics.eyesHair}</span></p>
+                                <p><strong class="text-cream-900">氣質印象：</strong><span class="text-cream-800/85">${data.characteristics.impression}</span></p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-cream-800/60 mb-3 flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i> 穿搭、彩妝與飾品指南
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                                <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+                                    <div class="font-bold text-cream-900 mb-1.5 flex items-center gap-1.5">
+                                        <i data-lucide="shirt" class="w-4 h-4 text-cream-800"></i> 穿搭材質
+                                    </div>
+                                    <p class="text-xs text-cream-800/80 leading-relaxed">${data.styling.fashion}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+                                    <div class="font-bold text-cream-900 mb-1.5 flex items-center gap-1.5">
+                                        <i data-lucide="heart" class="w-4 h-4 text-rose-500"></i> 彩妝重點
+                                    </div>
+                                    <p class="text-xs text-cream-800/80 leading-relaxed">${data.styling.makeup}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+                                    <div class="font-bold text-cream-900 mb-1.5 flex items-center gap-1.5">
+                                        <i data-lucide="gem" class="w-4 h-4 text-amber-500"></i> 飾品選擇
+                                    </div>
+                                    <p class="text-xs text-cream-800/80 leading-relaxed">${data.styling.jewelry}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側：代表色票與雷區色 (5欄) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold uppercase tracking-wider text-cream-800/60 flex items-center gap-2">
+                                    <i data-lucide="palette" class="w-4 h-4"></i> 命定代表色票
+                                </h4>
+                                <span class="text-xs text-cream-800/60">點擊色塊複製色碼</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2.5">
+                                ${paletteHTML}
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-cream-800/60 mb-3 flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-500"></i> 建議避開的雷區色系
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${avoidHTML}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 重新渲染 Lucide 圖示
+            lucide.createIcons();
+        }
+
+        // 一鍵複製 HEX 色碼並顯示 Toast 提示
+        let toastTimeout;
+        function copyHex(hex, name) {
+            // 使用相容性最高的 execCommand('copy')
+            const tempInput = document.createElement('input');
+            tempInput.value = hex;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // 更新並顯示提示框
+            const toast = document.getElementById('copy-toast');
+            const dot = document.getElementById('toast-color-dot');
+            const msg = document.getElementById('toast-message');
+
+            dot.style.backgroundColor = hex;
+            msg.textContent = `已複製「${name}」色碼 ${hex}`;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2200);
+        }
+
+        // 評估自我檢測小測驗結果
+        function evaluateQuiz() {
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+            const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+
+            // 必須四題皆作答才顯示結果
+            if (!q1 || !q2 || !q3 || !q4) return;
+
+            // 計算暖調 vs 冷調分數
+            let warmScore = 0;
+            if (q1 === 'warm') warmScore++;
+            if (q2 === 'warm') warmScore++;
+            if (q3 === 'warm') warmScore++;
+
+            const isWarm = warmScore >= 2;
+            const isSoft = q4 === 'soft';
+
+            let resultKey = '';
+            if (isWarm && isSoft) resultKey = 'spring';
+            else if (isWarm && !isSoft) resultKey = 'autumn';
+            else if (!isWarm && isSoft) resultKey = 'summer';
+            else resultKey = 'winter';
+
+            const season = seasonsData[resultKey];
+            const resultBox = document.getElementById('quiz-result-box');
+
+            resultBox.innerHTML = `
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 ${season.accentBorder} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${season.badgeBg}">
+                            檢測結果分析完成
+                        </span>
+                        <h4 class="text-xl sm:text-2xl font-bold text-cream-900">
+                            你最有可能屬於「${season.name}」
+                        </h4>
+                        <p class="text-sm text-cream-800/80 mt-1">
+                            ${season.tagline}。你的肌膚傾向${isWarm ? '暖色調（Warm）' : '冷色調（Cool）'}，且五官與氣質適合${isSoft ? '明亮柔和' : '深邃鮮明'}的色彩層次。
+                        </p>
+                    </div>
+                    <button onclick="jumpToSeason('${resultKey}')" 
+                            class="w-full sm:w-auto shrink-0 px-6 py-3 rounded-full bg-cream-900 text-cream-50 text-sm font-medium hover:bg-cream-800 transition-all flex items-center justify-center gap-2 shadow-sm">
+                        查看${season.name}色票
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+
+            resultBox.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 點擊結果按鈕跳轉至對應季節圖鑑
+        function jumpToSeason(seasonKey) {
+            selectSeason(seasonKey);
+            document.getElementById('seasons').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 初始化頁面
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSeason('spring');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
